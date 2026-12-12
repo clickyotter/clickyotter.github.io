@@ -378,7 +378,7 @@ article:hover {
   content: '';
   position: absolute;
   inset: 0;
-  background: url(assets/stories.webp) center 0.25%/auto 304% no-repeat;
+  background: url(assets/books.webp) center 0.25% / auto 304% no-repeat;
   transition: transform 0.55s;
 }
 .c1:after {
@@ -942,4 +942,91 @@ footer {
     display: none;
   }
 }
-.trailcover:after {background: url(assets/lakeside.webp) right center/cover} #loretrail{scroll-margin-top:76px}
+
+.feature {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  margin-bottom: 54px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #121e37;
+  border: 1px solid #304462;
+}
+.feature > div {
+  padding: clamp(24px, 3vw, 48px);
+}
+.feature .pre {
+  font: 600 13px var(--mono);
+  letter-spacing: 2px;
+  color: #8ae6c9;
+}
+.feature h3 {
+  font-size: clamp(30px, 3vw, 48px);
+  margin: 8px 0 12px;
+  color: #fff9e8;
+}
+.feature em {
+  font:
+    600 1.06em Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin-left: 6px;
+}
+.feature p {
+  color: #c2cfe8;
+  line-height: 1.9;
+  max-width: 500px;
+}
+.goto {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+  font-size: 15px;
+}
+.goto a:first-child {
+  color: var(--gold);
+}
+.goto .ico {
+  margin-left: 4px;
+}
+.mountain {
+  background: #fff4d8;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.mountain img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.mountain:hover img {
+  transform: scale(1.04);
+}
+@media (max-width: 760px) {
+  .feature {
+    grid-template-columns: 1fr;
+    margin-bottom: 36px;
+  }
+  .mountain {
+    grid-row: 1;
+    aspect-ratio: 1.85;
+  }
+  .feature p,
+  .goto {
+    font-size: 14px;
+  }
+  .goto {
+    gap: 15px;
+  }
+  .feature > div {
+    padding: 21px;
+  }
+  .feature h3 {
+    margin: 5px 0;
+  }
+}

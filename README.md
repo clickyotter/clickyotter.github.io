@@ -4,7 +4,7 @@
 
 ![戴着橙色耳机的水獭在月下湖畔写代码](assets/lakeside.webp)
 
-我的重点项目是 [知迹 LoreTrail](https://github.com/clickyotter/loretrail)，一个把 AI 编程决策连回原始会话的本地工具。想看一个正在运行的作品，可以从[零柒番剧](https://lingqi-anime.tarokiki.chatgpt.site/)、[模型图鉴](https://model-atlas.tarokiki.chatgpt.site/)或[零柒书境](https://lingqi-books.tarokiki.chatgpt.site/)开始。
+我的重点项目是 [知迹 LoreTrail](https://clickyotter.github.io/loretrail/)，一个把 AI 编程决策连回原始会话的本地工具。想看一个正在运行的作品，可以从[零柒番剧](https://lingqi-anime.tarokiki.chatgpt.site/)、[模型图鉴](https://model-atlas.tarokiki.chatgpt.site/)或[零柒书境](https://lingqi-books.tarokiki.chatgpt.site/)开始。
 
 ## 设计和实现
 
@@ -33,6 +33,6 @@ python -m http.server 8080 --bind 127.0.0.1
 
 ## 维护项目目录
 
-新增项目时在 `#archive` 中添加一行，设置 `data-kind`、`data-name` 和 `data-lang`，同步更新静态计数。仅在无需登录即可访问时添加 `.demo` 链接。修改前请用无登录会话测试目标页面。
+新增项目时在 `#archive` 中添加一行，设置 `data-kind`、`data-name` 和 `data-lang`，同步更新静态计数。首推项目的山径插画来自知迹官网。仅在无需登录即可访问时添加 `.demo` 链接。修改前请用无登录会话测试目标页面。
 
 GitHub Pages 从 `main` 根目录发布，主站使用默认域名 `clickyotter.github.io`。
