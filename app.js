@@ -162,3 +162,50 @@ sound.onclick = async () => {
     sound.disabled = false
   }
 }
+
+// The intro never blocks links. Deep links and history navigation skip it.
+const replay = $('#replay')
+const showers = $('#showers')
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+const hero = $('.hero')
+let introTimer
+function finishIntro() {
+  clearTimeout(introTimer)
+  hero.classList.remove('arriving')
+  showers.replaceChildren()
+  replay.lastElementChild.textContent = '重播星雨'
+}
+function startIntro() {
+  if (calm.matches) return
+  finishIntro()
+  for (let i = 0; i < 13; i++) {
+    const star = document.createElement('i')
+    const x = 32 + ((i * 23) % 81)
+    star.style.cssText =
+      '--left:' +
+      x +
+      '%;--top:' +
+      (((i * 7) % 32) - 8) +
+      '%;--wait:' +
+      i * 62 +
+      'ms;--length:' +
+      (i % 3 === 0 ? 18 : 10) +
+      'vw'
+    showers.append(star)
+  }
+  hero.classList.add('arriving')
+  replay.lastElementChild.textContent = '跳过动画'
+  introTimer = setTimeout(finishIntro, 2160)
+}
+function configureMotion() {
+  finishIntro()
+  replay.hidden = calm.matches
+}
+configureMotion()
+calm.addEventListener('change', configureMotion)
+replay.onclick = () => (hero.classList.contains('arriving') ? finishIntro() : startIntro())
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') finishIntro()
+})
+if (!location.hash && !scrollY && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward')
+  startIntro()

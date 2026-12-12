@@ -1046,3 +1046,339 @@ footer {
     mask-image: linear-gradient(0deg, transparent, #000 18%);
   }
 }
+
+/* A short, replayable opening on the lake. */
+#replay {
+  position: absolute;
+  z-index: 2;
+  right: 3%;
+  bottom: 18px;
+  color: #f2eada;
+  background: #0a112bd4;
+  border: 1px solid #91a6ef66;
+  backdrop-filter: blur(5px);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 21px;
+  padding: 7px 14px;
+  letter-spacing: 1px;
+}
+#replay[hidden] {
+  display: none;
+}
+#replay span:first-child {
+  color: var(--gold);
+  margin-right: 4px;
+}
+#replay:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+#showers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+#showers i {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  height: 2px;
+  width: var(--length);
+  transform-origin: left;
+  background: linear-gradient(90deg, #fff4c2, #83ddff 16%, #aaa3ff6b 54%, transparent);
+  box-shadow: 0 0 12px #69beff55;
+  animation: meteor 1.26s var(--wait) cubic-bezier(0.17, 0.54, 0.45, 0.98) both;
+}
+#showers i:nth-child(3n) {
+  height: 3px;
+  background: linear-gradient(90deg, #fff, #ffc658 16%, #ffb65639 64%, transparent);
+}
+#showers i:before {
+  position: absolute;
+  content: '';
+  left: -5px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  clip-path: polygon(
+    38% 0,
+    62% 0,
+    62% 35%,
+    100% 35%,
+    100% 65%,
+    62% 65%,
+    62% 100%,
+    38% 100%,
+    38% 65%,
+    0 65%,
+    0 35%,
+    38% 35%
+  );
+  background: #fff8c0;
+}
+@keyframes meteor {
+  0% {
+    opacity: 0;
+    transform: translate(12vw, -5vw) rotate(-22deg) scaleX(0.2);
+  }
+  22% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-28vw, 11.3vw) rotate(-22deg) scaleX(0.75);
+  }
+}
+@keyframes lakeIn {
+  from {
+    transform: scale(1.047);
+    opacity: 0.45;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes lineIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes typeIn {
+  from {
+    clip-path: inset(0 100% -10% 0);
+  }
+  to {
+    clip-path: inset(0 0 -10% 0);
+  }
+}
+@keyframes caretIn {
+  from {
+    transform: translateX(-1467%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arriving .scene {
+    animation: lakeIn 1.45s cubic-bezier(0.15, 0.68, 0.34, 1) both;
+  }
+  .arriving .hello {
+    animation: lineIn 0.48s both;
+  }
+  .arriving h1 img {
+    animation: typeIn 0.74s 0.12s steps(11) both;
+  }
+  .arriving h1 span {
+    animation:
+      caretIn 0.74s 0.12s steps(11) both,
+      blink 1.25s 0.86s steps(1) infinite;
+  }
+  .arriving .intro p {
+    animation: lineIn 0.52s 0.36s both;
+  }
+  .arriving .ctas > * {
+    animation: lineIn 0.47s 0.57s backwards;
+  }
+  .arriving .ctas > * + * {
+    animation-delay: 0.68s;
+  }
+}
+#projects .feature {
+  margin-bottom: 22px;
+}
+.studio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 54px;
+}
+.newWork {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: block;
+  border: 1px solid #313c58;
+  border-radius: 16px;
+  padding: clamp(22px, 2.4vw, 36px);
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+.newWork:hover {
+  transform: translateY(-4px);
+  border-color: currentColor;
+}
+.newWork small {
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+.newWork h3 {
+  font:
+    bold clamp(21px, 1.82vw, 29px) / 1.35 'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.6px;
+  margin: 10px 0 8px;
+}
+.newWork p {
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 16em;
+  width: 62%;
+  margin-bottom: 20px;
+}
+.newWork strong {
+  font-size: 14px;
+}
+.mv {
+  color: #ff995c;
+  background: radial-gradient(ellipse at 100% 70%, #5b2619, transparent 60%), #18151e;
+}
+.mv h3 {
+  color: #fff6eb;
+}
+.mv p {
+  color: #ddd2cf;
+}
+.vinyl {
+  position: absolute;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  width: 47%;
+  aspect-ratio: 1;
+  top: 50%;
+  right: -11%;
+  transform: translateY(-50%) rotate(-18deg);
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, #0006 0 1px, #fff1 1px 2px, transparent 2px 4px),
+    repeating-conic-gradient(#101011 0deg, #46464c 30deg, #111 56deg, #131313 90deg);
+  box-shadow:
+    0 0 0 6px #111,
+    0 0 0 7px #ff884866,
+    0 12px 40px #0009;
+  transition: transform 1.2s;
+}
+.vinyl b {
+  width: 39%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 1000 clamp(22px, 2vw, 32px) Arial;
+  letter-spacing: -2px;
+  background: #ff652b;
+  color: #1c1415;
+  box-shadow: 0 0 0 8px #171717;
+}
+.mv:hover .vinyl {
+  transform: translateY(-50%) rotate(342deg);
+}
+.echo {
+  background: white;
+  color: #244bfa;
+}
+.echo h3 {
+  color: #111b3b;
+}
+.echo p {
+  color: #424f6d;
+}
+.echo img {
+  position: absolute;
+  z-index: -1;
+  width: 54%;
+  right: -9%;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.5s;
+}
+.echo:hover img {
+  transform: translateY(-54%) rotate(4deg);
+}
+@media (max-width: 1010px) {
+  .studio {
+    grid-template-columns: 1fr;
+  }
+  .vinyl {
+    max-width: 280px;
+    right: -30px;
+  }
+  .echo img {
+    max-width: 320px;
+    right: -18px;
+  }
+  .newWork p {
+    max-width: 24em;
+  }
+}
+@media (max-width: 760px) {
+  #replay {
+    bottom: 10px;
+    right: 12px;
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  .studio {
+    gap: 16px;
+    margin-bottom: 38px;
+  }
+  #projects .feature {
+    margin-bottom: 16px;
+  }
+  .newWork {
+    padding: 21px;
+  }
+  .newWork p {
+    font-size: 14px;
+    max-width: 15em;
+    width: 57%;
+  }
+  .echo img {
+    right: -11%;
+    top: 58%;
+  }
+  .vinyl {
+    right: -14%;
+    top: 59%;
+  }
+  .newWork h3 {
+    font-size: 20px;
+  }
+  .newWork strong {
+    font-size: 13px;
+  }
+  .newWork small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 395px) {
+  .newWork p {
+    width: 64%;
+  }
+  .vinyl {
+    right: -17%;
+    top: 63%;
+  }
+  .echo img {
+    right: -13%;
+    top: 62%;
+  }
+  .newWork h3 {
+    font-size: 19px;
+  }
+}

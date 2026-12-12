@@ -6,6 +6,11 @@
 
 我的重点项目是 [知迹 LoreTrail](https://clickyotter.github.io/loretrail/)，一个把 AI 编程决策连回原始会话的本地工具。想看一个正在运行的作品，可以从[零柒番剧](https://lingqi-anime.tarokiki.chatgpt.site/)、[模型图鉴](https://model-atlas.tarokiki.chatgpt.site/)或[零柒书境](https://lingqi-books.tarokiki.chatgpt.site/)开始。
 
+两件为创作者做的工具，欢迎直接在浏览器里试用。
+
+- [AI Music Video Skill](https://clickyotter.github.io/ai-music-video-skill/) · 在合成乐段里跳转镜头，感受节拍和切点的关系。
+- [回声镜 EchoLens](https://clickyotter.github.io/echolens/) · 切换三组模拟评论和弹幕，读一份视频复盘。
+
 ## 设计和实现
 
 项目目录直接写入 HTML，页面加载不请求 GitHub API。访客可以组合使用关键词和分类筛选。Fork 单列上游归属，只有可公开访问的个人作品才进入「随便逛逛」候选。
@@ -17,7 +22,7 @@
 | [app.js](app.js) | 搜索与筛选、移动菜单、随机访问和 Web Audio 八小节循环 |
 | [assets/](assets/) | 为本站生成的像素场景插画，以及单独绘制的水獭图标和字标 |
 
-音乐默认关闭，点击导航栏的音波图标播放。系统开启「减少动态效果」时，页面关闭装饰动画和平滑滚动。
+首屏的「重播星雨」可以再次触发开场，也可以按 Esc 跳过。从带锚点的链接进入时直接展示内容。音乐默认关闭，点击导航栏的音波图标播放。系统开启「减少动态效果」时，页面关闭装饰动画和平滑滚动。
 
 ## 本地预览
 
