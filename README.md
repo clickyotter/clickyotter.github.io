@@ -33,6 +33,6 @@ python -m http.server 8080 --bind 127.0.0.1
 
 ## 维护项目目录
 
-新增项目时在 `#archive` 中添加一行，设置 `data-kind`、`data-name` 和 `data-lang`，同步更新静态计数。首推项目的山径插画来自知迹官网。仅在无需登录即可访问时添加 `.demo` 链接。修改前请用无登录会话测试目标页面。
+新增项目时在 `#archive` 中添加一行，设置 `data-kind`、`data-name` 和 `data-lang`，同步更新静态计数。首推项目的光轨插画来自知迹官网。仅在无需登录即可访问时添加 `.demo` 链接。修改前请用无登录会话测试目标页面。
 
 GitHub Pages 从 `main` 根目录发布，主站使用默认域名 `clickyotter.github.io`。

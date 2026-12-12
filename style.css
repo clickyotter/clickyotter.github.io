@@ -950,7 +950,7 @@ footer {
   margin-bottom: 54px;
   border-radius: 16px;
   overflow: hidden;
-  background: #121e37;
+  background: linear-gradient(105deg, #0c1222, #020308 64%, #000);
   border: 1px solid #304462;
 }
 .feature > div {
@@ -991,20 +991,22 @@ footer {
 .goto .ico {
   margin-left: 4px;
 }
-.mountain {
-  background: #fff4d8;
+.ribbon {
+  background: #000;
   height: 100%;
   position: relative;
   overflow: hidden;
 }
-.mountain img {
+.ribbon img {
   width: 100%;
   height: 100%;
   position: absolute;
   object-fit: cover;
+  object-position: right;
+  mask-image: linear-gradient(90deg, transparent, #000 16%);
   transition: transform 0.5s;
 }
-.mountain:hover img {
+.ribbon:hover img {
   transform: scale(1.04);
 }
 @media (max-width: 760px) {
@@ -1012,7 +1014,7 @@ footer {
     grid-template-columns: 1fr;
     margin-bottom: 36px;
   }
-  .mountain {
+  .ribbon {
     grid-row: 1;
     aspect-ratio: 1.85;
   }
@@ -1028,5 +1030,19 @@ footer {
   }
   .feature h3 {
     margin: 5px 0;
+  }
+}
+
+.feature em {
+  background: linear-gradient(105deg, #8ef9ff, #80acff, #c39cff);
+  background-clip: text;
+  color: transparent;
+  font:
+    700 1em 'Segoe UI',
+    sans-serif;
+}
+@media (max-width: 760px) {
+  .ribbon img {
+    mask-image: linear-gradient(0deg, transparent, #000 18%);
   }
 }
