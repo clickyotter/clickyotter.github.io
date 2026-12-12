@@ -208,15 +208,25 @@ gate.addEventListener('animationend', (e) => {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' || e.key === 'Tab') finishIntro()
 })
+// Browser scroll restoration can fire scroll events without any user input.
+for (const event of ['wheel', 'touchmove']) {
+  window.addEventListener(
+    event,
+    () => {
+      if (root.classList.contains('entering')) finishIntro()
+    },
+    { passive: true },
+  )
+}
 window.addEventListener(
   'scroll',
   () => {
-    if (scrollY > 1 && root.classList.contains('entering')) finishIntro()
+    if (scrollY > 64 && root.classList.contains('entering')) finishIntro()
   },
   { passive: true },
 )
 window.addEventListener('pagehide', finishIntro)
 if (root.classList.contains('at-gate')) {
   root.classList.remove('at-gate')
-  if (!scrollY) startIntro()
+  if (scrollY <= 64) startIntro()
 }
