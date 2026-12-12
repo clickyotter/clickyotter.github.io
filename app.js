@@ -18,6 +18,7 @@ function filter(next = mode) {
     if (!row.hidden) count++
   }
   $('output').textContent = count + ' / ' + rows.length
+  highlight()
   $('#empty').hidden = count > 0
 }
 filters.forEach((btn) => (btn.onclick = () => filter(btn.dataset.filter)))
@@ -53,6 +54,9 @@ document.addEventListener('keydown', (e) => {
 })
 const sections = all('nav a')
 function highlight() {
+  const distance = document.documentElement.scrollHeight - window.innerHeight
+  $('.progress').hidden = scrollY < 1
+  $('.progress i').style.width = Math.max(0, Math.min(100, (scrollY / Math.max(1, distance)) * 100)) + '%'
   const last = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
   const current = last
     ? sections.at(-1)
@@ -62,7 +66,16 @@ function highlight() {
     else a.removeAttribute('aria-current')
   }
 }
-window.addEventListener('scroll', highlight, { passive: true })
+let scrollFrame
+function queueHighlight() {
+  if (scrollFrame) return
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = null
+    highlight()
+  })
+}
+window.addEventListener('scroll', queueHighlight, { passive: true })
+window.addEventListener('resize', queueHighlight)
 highlight()
 
 // Small fixed population, animated only by CSS. Stop when the scene is off screen.
@@ -151,11 +164,13 @@ sound.onclick = async () => {
       schedule()
       timer = setInterval(schedule, 140)
     }
+    document.body.classList.toggle('listening', !!ctx)
     sound.setAttribute('aria-pressed', !!ctx)
     sound.title = ctx ? '关闭湖畔音乐' : '播放湖畔音乐'
     sound.setAttribute('aria-label', sound.title)
   } catch {
     ctx = null
+    document.body.classList.remove('listening')
     sound.title = '当前浏览器无法播放音乐'
     sound.setAttribute('aria-label', sound.title)
   } finally {
@@ -171,32 +186,22 @@ const root = document.documentElement
 let introTimer
 function finishIntro() {
   clearTimeout(introTimer)
-  root.classList.remove('entering')
-  $('#showers').replaceChildren()
+  root.classList.remove('entering', 'replaying', 'at-gate')
 }
 function startIntro() {
   if (calm.matches) return
   finishIntro()
   if (scrollY) window.scrollTo({ top: 0, behavior: 'instant' })
-  for (let n = 0; n < 8; n++) {
-    const star = document.createElement('i')
-    star.style.cssText =
-      '--left:' +
-      (45 + ((n * 23) % 67)) +
-      '%;--top:' +
-      (((n * 7) % 28) - 8) +
-      '%;--wait:' +
-      (1200 + n * 55) +
-      'ms;--length:' +
-      (n % 3 === 0 ? 16 : 9) +
-      'vw'
-    $('#showers').append(star)
-  }
   root.classList.add('entering')
-  introTimer = setTimeout(finishIntro, 2900)
+  introTimer = setTimeout(finishIntro, 3400)
 }
 replay.hidden = calm.matches
-replay.onclick = startIntro
+replay.onclick = () => {
+  if (calm.matches) return
+  finishIntro()
+  root.classList.add('at-gate', 'replaying')
+  introTimer = setTimeout(startIntro, 265)
+}
 calm.addEventListener('change', () => {
   finishIntro()
   replay.hidden = calm.matches
@@ -213,7 +218,7 @@ for (const event of ['wheel', 'touchmove']) {
   window.addEventListener(
     event,
     () => {
-      if (root.classList.contains('entering')) finishIntro()
+      if (root.classList.contains('entering') || root.classList.contains('replaying')) finishIntro()
     },
     { passive: true },
   )
@@ -226,7 +231,144 @@ window.addEventListener(
   { passive: true },
 )
 window.addEventListener('pagehide', finishIntro)
+clearTimeout(window.gateFallback)
 if (root.classList.contains('at-gate')) {
   root.classList.remove('at-gate')
   if (scrollY <= 64) startIntro()
 }
+
+// Animate artwork, never the reading position. No per-frame work while idle.
+const hero = $('.hero')
+const orbit = $('.light-trail')
+function syncOrbit() {
+  if (calm.matches || document.hidden || !$('.feature').classList.contains('in-view'))
+    orbit.pauseAnimations?.()
+  else orbit.unpauseAnimations?.()
+}
+syncOrbit()
+document.addEventListener('visibilitychange', syncOrbit)
+calm.addEventListener('change', syncOrbit)
+const sky = $('#stardust')
+const precise = matchMedia('(hover: hover) and (pointer: fine)')
+const art = all('.feature, .newWork, .cards article')
+const revealTargets = all('.newWork, .cards article, #archive .sectionTop, #archive .controls, .about')
+const unseen = new Set(revealTargets.filter((el) => el.getBoundingClientRect().top > innerHeight * 0.95))
+if ('IntersectionObserver' in window) {
+  const watch = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const el = entry.target
+        el.classList.toggle('in-view', entry.isIntersecting)
+        if (el.matches('.feature')) syncOrbit()
+        if (entry.isIntersecting && unseen.delete(el) && !calm.matches && !el.closest(':target')) {
+          const index = Array.from(el.parentElement.children).indexOf(el)
+          const delay = el.matches('.cards article, .newWork') && innerWidth > 760 ? 85 * index : 0
+          el.style.setProperty('--lag', delay + 'ms')
+          el.classList.add('discovered')
+          // Release the entrance styles so keyboard focus cannot restart them.
+          setTimeout(() => el.classList.remove('discovered'), 1300)
+        }
+      }
+    },
+    { threshold: 0 },
+  )
+  for (const el of new Set([hero, $('.feature'), $('#about'), ...revealTargets])) watch.observe(el)
+}
+
+function refreshResults() {
+  if (calm.matches) return
+  const visible = rows.filter((row) => !row.hidden).slice(0, 6)
+  visible.forEach((el, index) => {
+    el.getAnimations()
+      .filter((a) => a.id === 'result')
+      .forEach((a) => a.cancel())
+    el.animate(
+      [
+        { opacity: 0.52, translate: '0 5px' },
+        { opacity: 1, translate: '0 0' },
+      ],
+      {
+        id: 'result',
+        duration: 260,
+        delay: index * 31,
+        easing: 'ease-out',
+        fill: 'backwards',
+      },
+    )
+  })
+}
+for (const btn of filters) btn.addEventListener('click', refreshResults)
+$('#empty button').addEventListener('click', refreshResults)
+for (const el of art) {
+  let frame = 0
+  el.addEventListener('pointermove', (e) => {
+    if (!precise.matches || calm.matches || e.pointerType !== 'mouse' || frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      const b = el.getBoundingClientRect(),
+        x = e.clientX - b.left,
+        y = e.clientY - b.top
+      const dx = x / b.width - 0.5,
+        dy = y / b.height - 0.5
+      el.style.setProperty('--mx', Math.round(x) + 'px')
+      el.style.setProperty('--my', Math.round(y) + 'px')
+      el.style.setProperty('--rx', (-dy * 4).toFixed(2) + 'deg')
+      el.style.setProperty('--ry', (dx * 5).toFixed(2) + 'deg')
+      el.style.setProperty('--px', (-dx * 12).toFixed(2) + 'px')
+      el.style.setProperty('--py', (-dy * 7).toFixed(2) + 'px')
+    })
+  })
+  el.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(frame)
+    frame = 0
+    for (const p of ['--rx', '--ry', '--px', '--py']) el.style.removeProperty(p)
+  })
+}
+// Each spark removes itself. Keep a hard upper bound even on a fast pointer.
+function sparkAt(x, y, dx, dy, water = false, delay = 0) {
+  if (sky.childElementCount >= 20) return
+  const el = document.createElement('i')
+  el.className = water ? 'wake' : 'mote'
+  el.style.setProperty('--sx', x + 'px')
+  el.style.setProperty('--sy', y + 'px')
+  sky.append(el)
+  const a = el.animate(
+    [
+      { opacity: 0, transform: 'scale(.12)' },
+      { opacity: 0.9, offset: 0.16 },
+      { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + (water ? 1.55 : 0.45) + ')' },
+    ],
+    { duration: water ? 1120 : 760, delay, easing: 'ease-out', fill: 'both' },
+  )
+  a.onfinish = a.oncancel = () => el.remove()
+}
+let lastSpark = 0
+hero.addEventListener('pointermove', (e) => {
+  if (
+    calm.matches ||
+    !precise.matches ||
+    e.pointerType !== 'mouse' ||
+    e.timeStamp - lastSpark < 74 ||
+    e.target.closest('a,button')
+  )
+    return
+  const b = hero.getBoundingClientRect()
+  if (e.clientX < b.width * 0.43 && e.clientY - b.top > b.height * 0.18) return
+  lastSpark = e.timeStamp
+  sparkAt(e.clientX - b.left, e.clientY - b.top, Math.random() * 15 - 7, 10 + Math.random() * 14)
+})
+hero.addEventListener('click', (e) => {
+  if (calm.matches || e.target.closest('a,button')) return
+  const b = $('.scene').getBoundingClientRect(),
+    y = e.clientY - hero.getBoundingClientRect().top
+  if (e.clientY > b.top + b.height * 0.61 && e.clientX < innerWidth * 0.64) {
+    sparkAt(e.clientX, y, 0, 3, true)
+    sparkAt(e.clientX, y, 0, 4, true, 160)
+  } else {
+    for (let i = 0; i < 7; i++) {
+      const a = (2 * Math.PI * i) / 7
+      sparkAt(e.clientX, y, Math.cos(a) * 42, Math.sin(a) * 42)
+    }
+  }
+})
+calm.addEventListener('change', () => sky.replaceChildren())
