@@ -15,10 +15,26 @@
     <link rel="canonical" href="https://clickyotter.github.io/" />
     <link rel="icon" href="assets/otter.svg" />
     <link rel="preload" href="assets/lakeside.webp" as="image" />
-    <link rel="stylesheet" href="style.css?v=4" />
-    <script src="app.js?v=4" defer></script>
+    <link rel="preload" href="assets/night-gate.svg" as="image" />
+    <link rel="preload" href="assets/orrery.svg" as="image" />
+    <script>
+      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        document.documentElement.classList.add('at-gate')
+      }
+    </script>
+    <link rel="stylesheet" href="style.css?v=5" />
+    <script src="app.js?v=5" defer></script>
   </head>
   <body id="top">
+    <div id="gate">
+      <div class="gate-room" aria-hidden="true">
+        <div class="door"><div class="chart"></div></div>
+        <div class="door right"><div class="chart"></div></div>
+      </div>
+      <div class="seal" aria-hidden="true"><img src="assets/otter.svg" width="80" height="72" alt="" /></div>
+      <button id="skip-gate" type="button">跳过开场　»</button>
+    </div>
     <a class="skip" href="#projects">跳到项目</a>
     <header>
       <div class="wrap bar">
@@ -93,7 +109,7 @@
         <div class="scene"></div>
         <div id="effects" aria-hidden="true"></div>
         <div id="showers" aria-hidden="true"></div>
-        <button id="replay" hidden><span aria-hidden="true">✦</span> <span>重播星雨</span></button>
+        <button id="replay" hidden><span aria-hidden="true">✦</span> <span>重播开场</span></button>
         <div class="wrap intro">
           <div class="hello">
             <b>✦</b>

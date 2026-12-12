@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -300 600 600" fill="none" stroke="#e9bf76">
+  <defs>
+    <g id="point">
+      <path d="M0-282 12-240 0-205-12-240Z" fill="#192751" stroke-width="2"/>
+      <path d="M0-268 5-240 0-222-5-240Z" fill="#ffdb86"/>
+      <path d="M0-202 9-116 0-81-9-116Z" fill="#bc824a"/>
+      <path d="M0-202v121l-9-35Z" fill="#ffe7a1"/>
+    </g>
+    <g id="phase">
+      <circle cy="-185" r="14" fill="#1a2753" stroke-width="2"/>
+      <path d="M-1-195a10 10 0 0 0 0 20 14 14 0 0 1 0-20Z" fill="#ffe5a2"/>
+      <path d="M0-164 4-138 0-130-4-138Z" fill="#eeb667"/>
+    </g>
+    <g id="pair">
+      <use href="#point"/>
+      <use href="#point" transform="rotate(45) scale(.83)"/>
+      <use href="#phase" transform="rotate(22.5)"/>
+      <use href="#phase" transform="rotate(-22.5) scale(-1 1)"/>
+    </g>
+  </defs>
+  <circle r="239" stroke-width="1.8"/><circle r="232"/>
+  <circle r="221" stroke-width="13" stroke-dasharray="1.8 7.843"/>
+  <circle r="209" stroke-width="3"/><circle r="203"/>
+  <circle r="185" stroke="#94c1fb" stroke-dasharray="3 9.1" stroke-width="2"/>
+  <circle r="155" stroke="#90b1f8"/>
+  <path d="M0-203 203 0 0 203-203 0ZM-143-143H143V143H-143Z" opacity=".66"/>
+  <circle r="114" stroke-width="2"/><circle r="102" stroke-dasharray="2 8" stroke-width="6"/>
+  <use href="#pair"/><use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(180)"/><use href="#pair" transform="rotate(270)"/>
+  <circle r="85" stroke-width="3" fill="#0d1634"/>
+</svg>

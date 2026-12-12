@@ -163,49 +163,60 @@ sound.onclick = async () => {
   }
 }
 
-// The intro never blocks links. Deep links and history navigation skip it.
+// A deep link or a history traversal should never interrupt reading.
 const replay = $('#replay')
-const showers = $('#showers')
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
-const hero = $('.hero')
+const gate = $('#gate')
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+const root = document.documentElement
 let introTimer
 function finishIntro() {
   clearTimeout(introTimer)
-  hero.classList.remove('arriving')
-  showers.replaceChildren()
-  replay.lastElementChild.textContent = '重播星雨'
+  root.classList.remove('entering')
+  $('#showers').replaceChildren()
 }
 function startIntro() {
   if (calm.matches) return
   finishIntro()
-  for (let i = 0; i < 13; i++) {
+  if (scrollY) window.scrollTo({ top: 0, behavior: 'instant' })
+  for (let n = 0; n < 8; n++) {
     const star = document.createElement('i')
-    const x = 32 + ((i * 23) % 81)
     star.style.cssText =
       '--left:' +
-      x +
+      (45 + ((n * 23) % 67)) +
       '%;--top:' +
-      (((i * 7) % 32) - 8) +
+      (((n * 7) % 28) - 8) +
       '%;--wait:' +
-      i * 62 +
+      (1200 + n * 55) +
       'ms;--length:' +
-      (i % 3 === 0 ? 18 : 10) +
+      (n % 3 === 0 ? 16 : 9) +
       'vw'
-    showers.append(star)
+    $('#showers').append(star)
   }
-  hero.classList.add('arriving')
-  replay.lastElementChild.textContent = '跳过动画'
-  introTimer = setTimeout(finishIntro, 2160)
+  root.classList.add('entering')
+  introTimer = setTimeout(finishIntro, 2900)
 }
-function configureMotion() {
+replay.hidden = calm.matches
+replay.onclick = startIntro
+calm.addEventListener('change', () => {
   finishIntro()
   replay.hidden = calm.matches
-}
-configureMotion()
-calm.addEventListener('change', configureMotion)
-replay.onclick = () => (hero.classList.contains('arriving') ? finishIntro() : startIntro())
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') finishIntro()
 })
-if (!location.hash && !scrollY && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward')
-  startIntro()
+gate.addEventListener('click', finishIntro)
+gate.addEventListener('animationend', (e) => {
+  if (e.animationName === 'exit-gate') finishIntro()
+})
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' || e.key === 'Tab') finishIntro()
+})
+window.addEventListener(
+  'scroll',
+  () => {
+    if (scrollY > 1 && root.classList.contains('entering')) finishIntro()
+  },
+  { passive: true },
+)
+window.addEventListener('pagehide', finishIntro)
+if (root.classList.contains('at-gate')) {
+  root.classList.remove('at-gate')
+  if (!scrollY) startIntro()
+}
