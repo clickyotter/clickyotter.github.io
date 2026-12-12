@@ -1,1 +1,38 @@
-# clickyotter.github.io
+# ClickyOtter · 深夜工作台
+
+[访问主页](https://clickyotter.github.io/) · [项目目录](https://clickyotter.github.io/#archive) · [报告失效链接](https://github.com/clickyotter/clickyotter.github.io/issues)
+
+![戴着橙色耳机的水獭在月下湖畔写代码](assets/lakeside.webp)
+
+我的重点项目是 [知迹 LoreTrail](https://github.com/clickyotter/loretrail)，一个把 AI 编程决策连回原始会话的本地工具。想看一个正在运行的作品，可以从[零柒番剧](https://lingqi-anime.tarokiki.chatgpt.site/)、[模型图鉴](https://model-atlas.tarokiki.chatgpt.site/)或[零柒书境](https://lingqi-books.tarokiki.chatgpt.site/)开始。
+
+## 设计和实现
+
+项目目录直接写入 HTML，页面加载不请求 GitHub API。访客可以组合使用关键词和分类筛选。Fork 单列上游归属，只有可公开访问的个人作品才进入「随便逛逛」候选。
+
+| 文件 | 职责 |
+| --- | --- |
+| [index.html](index.html) | 中文介绍、精选卡片、仓库索引与上游链接 |
+| [style.css](style.css) | 响应式排版、像素星光、流星和湖面反射 |
+| [app.js](app.js) | 搜索与筛选、移动菜单、随机访问和 Web Audio 八小节循环 |
+| [assets/](assets/) | 为本站生成的像素场景插画，以及单独绘制的水獭图标和字标 |
+
+音乐默认关闭，点击导航栏的音波图标播放。系统开启「减少动态效果」时，页面关闭装饰动画和平滑滚动。
+
+## 本地预览
+
+需要 Python 3，网页本身没有构建步骤。
+
+```sh
+git clone https://github.com/clickyotter/clickyotter.github.io.git
+cd clickyotter.github.io
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+打开 <http://127.0.0.1:8080/>。检查窄屏菜单、筛选计数、无匹配时的重置和音频开关。
+
+## 维护项目目录
+
+新增项目时在 `#archive` 中添加一行，设置 `data-kind`、`data-name` 和 `data-lang`，同步更新静态计数。仅在无需登录即可访问时添加 `.demo` 链接。修改前请用无登录会话测试目标页面。
+
+GitHub Pages 从 `main` 根目录发布，主站使用默认域名 `clickyotter.github.io`。
